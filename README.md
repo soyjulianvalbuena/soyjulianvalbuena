@@ -52,3 +52,5 @@ Empiezo igual: escucho cómo trabajas y busco qué te está quitando tiempo. Des
 <a href="https://soyjulianvalbuena.com"><img src="arte/boton-sitio.svg" height="48" alt="Cuéntame de tu marca"></a>&nbsp;&nbsp;<a href="https://www.instagram.com/soyjulianvalbuena/"><img src="arte/boton-instagram.svg" height="48" alt="Instagram: @soyjulianvalbuena"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/soyjulianvalbuena"><img src="arte/boton-linkedin.svg" height="48" alt="LinkedIn: soyjulianvalbuena"></a>
 
 <sub>La tarjeta de actividad es propia y se actualiza sola cada día. Las ilustraciones siguen el estilo de [Ian Xiaohei Illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations).</sub>
+
+<sub>© 2026 Julián Valbuena · SJV | STUDIO. Todos los derechos reservados. Puedes verlo, pero no copiarlo ni reutilizarlo sin mi permiso escrito. [Aviso completo](LICENSE.md).</sub>
