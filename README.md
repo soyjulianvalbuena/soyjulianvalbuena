@@ -1,7 +1,7 @@
 <a href="https://soyjulianvalbuena.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="arte/portada-oscuro.svg">
-    <img src="arte/portada-claro.svg" width="100%" alt="Julián Valbuena, SJV | STUDIO. Traduzco lo que haces y lo que vale tu marca para que tu cliente lo entienda. El personaje recibe un hilo enredado y lo convierte en una página clara. Firma: @soyjulianvalbuena.">
+    <img src="arte/portada-claro.svg" width="100%" alt="Julián Valbuena, SJV | STUDIO. Traduzco lo que haces y el valor de tu marca para que tu cliente lo entienda. El personaje recibe un hilo enredado y lo convierte en una página clara. Firma: @soyjulianvalbuena.">
   </picture>
 </a>
 
