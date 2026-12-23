@@ -1,12 +1,14 @@
 """Dibuja la tarjeta de actividad del perfil. Solo usa Python: sin servicios de terceros ni librerías.
 
-Lee el calendario público de contribuciones y escribe arte/actividad-claro.svg y arte/actividad-oscuro.svg.
+Lee el calendario público de contribuciones, se queda con los últimos tres meses y escribe arte/actividad-claro.svg y arte/actividad-oscuro.svg.
 Lo corre GitHub cada día (.github/workflows/actualizar.yml). A mano: python taller/tarjeta.py
 """
+import calendar
 import json
 import os
 import subprocess
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -41,7 +43,11 @@ def dias():
     with urllib.request.urlopen(pedido, timeout=30) as r:
         datos = json.load(r)
     calendario = datos['data']['user']['contributionsCollection']['contributionCalendar']
-    return calendario['totalContributions'], [[(d['date'], d['contributionCount']) for d in s['contributionDays']] for s in calendario['weeks']]
+    lista = [(d['date'], d['contributionCount']) for s in calendario['weeks'] for d in s['contributionDays']]
+    hoy = date.fromisoformat(lista[-1][0])
+    a, m = (hoy.year, hoy.month - 3) if hoy.month > 3 else (hoy.year - 1, hoy.month + 9)
+    desde = date(a, m, min(hoy.day, calendar.monthrange(a, m)[1])).isoformat()
+    return [d for d in lista if d[0] > desde]
 
 
 def rachas(lista):
@@ -63,35 +69,31 @@ def miles(n):
     return f'{n:,}'.replace(',', '.')
 
 
-def dibujar(total, semanas, tema):
+def dibujar(lista, tema):
     c = TEMAS[tema]
-    lista = [d for s in semanas for d in s]
+    total = sum(n for _, n in lista)
     actual, larga = rachas(lista)
     activos = sum(1 for _, n in lista if n)
     ancho, alto = 840, 392
     o = [f'<rect x="1" y="1" width="{ancho-2}" height="{alto-2}" rx="16" fill="{c["fondo"]}" stroke="{c["borde"]}" stroke-width="2"/>']
-    cifras = [(miles(total), 'contribuciones', 'en un año'), (str(activos), 'días' if activos != 1 else 'día', 'de trabajo'),
+    cifras = [(miles(total), 'contribuciones', 'en tres meses'), (str(activos), 'días' if activos != 1 else 'día', 'de trabajo'),
               (str(larga), 'días' if larga != 1 else 'día', 'racha más larga'), (str(actual), 'días' if actual != 1 else 'día', 'racha de hoy')]
     for x, (n, a, b) in zip((40, 296, 472, 672), cifras):
         o += [texto(n, x, 104, 80, c['tinta'], 'serif'), texto(a, x, 140, 20, c['tinta']), texto(b, x, 166, 20, c['suave'])]
-    sumas = [sum(n for _, n in s) for s in semanas]
-    tope, base, paso = max(sumas) or 1, 328, 760 / len(sumas)
-    mes = None
-    for i, (s, n) in enumerate(zip(semanas, sumas)):
+    tope, base, paso = max(n for _, n in lista) or 1, 328, 760 / len(lista)
+    for i, (dia, n) in enumerate(lista):
         x = 40 + i * paso
         h = max(4, 128 * (n / tope) ** .5)
-        o.append(f'<rect x="{x:.1f}" y="{base-h:.1f}" width="{paso-4:.1f}" height="{h:.1f}" rx="2" fill="{c["oro"] if n else c["riel"]}"/>')
-        m = int(s[0][0][5:7])
-        if m != mes and i < len(sumas) - 2 and (mes is not None or int(s[0][0][8:]) < 15) and m % 2 == 0:
-            o.append(texto(MESES[m - 1], x, 362, 20, c['suave']))
-        mes = m
-    leyenda = f'Actividad de Julián Valbuena en GitHub: {miles(total)} contribuciones en un año, {activos} días de trabajo, racha más larga de {larga} días y racha de hoy de {actual}.'
+        o.append(f'<rect x="{x:.1f}" y="{base-h:.1f}" width="{paso-3:.1f}" height="{h:.1f}" rx="2" fill="{c["oro"] if n else c["riel"]}"/>')
+        if dia.endswith('-01') and i < len(lista) - 4:
+            o.append(texto(MESES[int(dia[5:7]) - 1], x, 362, 20, c['suave']))
+    leyenda = f'Actividad de Julián Valbuena en GitHub: {miles(total)} contribuciones en los últimos tres meses, {activos} días de trabajo, racha más larga de {larga} días y racha de hoy de {actual}.'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ancho} {alto}" width="{ancho}" height="{alto}" role="img" aria-label="{leyenda}">'
             f'<title>{leyenda}</title>{"".join(o)}</svg>\n')
 
 
 if __name__ == '__main__':
-    total, semanas = dias()
+    lista = dias()
     for tema in TEMAS:
-        (RAIZ / 'arte' / f'actividad-{tema}.svg').write_text(dibujar(total, semanas, tema), encoding='utf-8', newline='\n')
-    print(total, 'contribuciones')
+        (RAIZ / 'arte' / f'actividad-{tema}.svg').write_text(dibujar(lista, tema), encoding='utf-8', newline='\n')
+    print(lista[0][0], 'a', lista[-1][0], sum(n for _, n in lista), 'contribuciones')

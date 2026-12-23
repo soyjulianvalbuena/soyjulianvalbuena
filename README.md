@@ -5,7 +5,7 @@
   </picture>
 </a>
 
-En mi Studio diseño y construyo sitios web, tiendas en línea y plataformas a la medida, con automatizaciones e inteligencia artificial cuando el proyecto lo pide. Trabajo desde Bogotá y he tenido clientes en siete países.
+En mi Studio diseño y construyo sitios web, tiendas en línea y plataformas a la medida, y pongo la inteligencia artificial a trabajar dentro de empresas, marcas y marcas personales. Trabajo desde Bogotá y he tenido clientes en siete países.
 
 Me encargo de la estrategia, los textos, el diseño y el desarrollo. Al final, el equipo de cada marca puede cambiar lo suyo sin depender de mí.
 
@@ -16,6 +16,14 @@ Me encargo de la estrategia, los textos, el diseño y el desarrollo. Al final, e
 <picture><source media="(prefers-color-scheme: dark)" srcset="arte/paso-3-oscuro.svg"><img src="arte/paso-3-claro.svg" width="270" alt="Lo que haga falta: un sitio, una tienda o una plataforma."></picture>
 
 Cuando una marca me dice que necesita una página, primero la escucho. A veces sí es la página. A veces es que nadie entiende lo que vende, o que a quien ya le compró no lo volvió a saludar. Cuando encontramos lo que cojea, construyo lo que haga falta para que se sostenga.
+
+### Inteligencia artificial para empresas, marcas y marcas personales
+
+Empiezo igual: escucho cómo trabajas y busco qué te está quitando tiempo. Después construyo lo que haga falta.
+
+- **Automatizaciones** · Las tareas que hoy haces a mano una y otra vez pasan solas.
+- **Procesos** · Lo que se repite queda más corto, más claro y con menos pasos.
+- **Sistemas a la medida** · Herramientas hechas para tu manera de trabajar, no al revés.
 
 ### Herramientas propias (privadas)
 
@@ -32,11 +40,11 @@ Cuando una marca me dice que necesita una página, primero la escucho. A veces s
 
 `WordPress` `Elementor` `WooCommerce` `JetEngine` `PHP` `JavaScript` `TypeScript` `Python` `React` `Next.js` `Vite` `Tailwind CSS` `Vercel`
 
-### Mi actividad
+### Mi actividad en el último trimestre
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="arte/actividad-oscuro.svg">
-  <img src="arte/actividad-claro.svg" width="100%" alt="Mi actividad en GitHub durante el último año: contribuciones, días de trabajo y rachas.">
+  <img src="arte/actividad-claro.svg" width="100%" alt="Mi actividad en GitHub durante los últimos tres meses: contribuciones, días de trabajo y rachas.">
 </picture>
 
 ### Hablemos
