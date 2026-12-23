@@ -1,0 +1,23 @@
+name: Actualizar la tarjeta
+on:
+  schedule:
+    - cron: '15 10 * * *'   # 5:15 a. m. en Bogotá
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: tarjeta
+jobs:
+  tarjeta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 taller/tarjeta.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git diff --quiet -- arte && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Tarjeta de actividad al día' -- arte
+          git push
